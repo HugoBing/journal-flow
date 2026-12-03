@@ -1,0 +1,642 @@
+.journal-link-timeline-container {
+  max-width: 100%;
+}
+
+/* 代码块外层包装：清除主题/插件的内边距 */
+.journal-timeline-codeblock-wrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 筛选抽屉：承载工具栏、置顶 chip、搜索区 */
+.journal-filter-drawer {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: var(--background-secondary);
+  border: 2px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* 吸顶：抽屉作为整体固定在顶部 */
+.journal-filter-drawer.is-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--background-secondary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+/* 迷你态：抽屉收缩为小圆角正方形 */
+.journal-filter-drawer.is-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0 0 10px auto;
+  border-radius: 10px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.journal-filter-drawer.is-mini:hover {
+  transform: translateY(-1px);
+  background: var(--background-secondary-alt, var(--background-secondary));
+  border-color: var(--background-modifier-border-hover, var(--background-modifier-border));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.journal-filter-drawer.is-mini:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.journal-filter-drawer.is-mini .journal-timeline-toolbar,
+.journal-filter-drawer.is-mini .journal-timeline-pinned-filters,
+.journal-filter-drawer.is-mini .journal-filter-search {
+  display: none !important;
+}
+
+/* 迷你态内的展开按钮铺满整个正方形容器 */
+.journal-filter-drawer-mini {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-normal);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: none;
+  transition: color 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.journal-filter-drawer.is-mini .journal-filter-drawer-mini {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 10px !important;
+}
+.journal-filter-drawer.is-mini .journal-filter-drawer-mini:hover {
+  background: transparent;
+  color: var(--text-accent);
+}
+
+.journal-timeline-status { color: var(--text-muted); font-size: 0.55em; }
+
+/* --- 时间卡片正文 --- */
+.journal-time-card-text { overflow-wrap: break-word; }
+.journal-time-card-text input[type="checkbox"] {
+  cursor: pointer;
+  pointer-events: auto !important;
+}
+.journal-time-card-text pre,
+.journal-time-card-text table,
+.journal-time-card-text img,
+.journal-time-card-text .internal-embed { max-width: 100%; }
+
+/* 隐藏正文中代码块的复制按钮，避免与卡片交互冲突 */
+.journal-time-card-text .copy-code-button,
+.journal-time-card-text button.copy-code-button,
+.journal-time-card-text .copy-code-btn { display: none !important; }
+
+/* --- 时间轴分组标题 --- */
+.journal-timeline-content h1.journal-timeline-year-heading {
+  font-size: 1.4em;
+  margin: 20px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.journal-timeline-content h2.journal-timeline-month-heading {
+  font-size: 1.15em;
+  margin: 14px 0 4px;
+}
+.journal-timeline-content h3.journal-timeline-date-heading {
+  font-size: 1em;
+  margin: 10px 0 4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: var(--text-accent);
+  display: flex;
+  align-items: center;
+  transition: background 0.15s ease;
+  width: fit-content;
+}
+.journal-timeline-content.is-horizontal-date h3.journal-timeline-date-heading {
+  display: inline-block;
+  padding: 0;
+  width: auto;
+}
+.journal-timeline-content h3.journal-timeline-collapsible:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* 置顶 chip 区：与工具栏同处抽屉内 */
+.journal-timeline-pinned-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px dashed var(--background-modifier-border);
+  border-radius: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.journal-timeline-pinned-filters.is-empty { display: none; }
+.journal-timeline-pinned-label { color: var(--text-muted); font-size: 0.8em; margin-right: 4px; align-self: center; }
+
+.journal-timeline-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  min-height: 26px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  font-size: 0.85em;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  touch-action: manipulation;
+}
+.journal-timeline-chip:hover { background: var(--background-modifier-hover); }
+.journal-timeline-chip:active { transform: scale(0.97); }
+.journal-timeline-chip.is-active { background: var(--interactive-accent); color: var(--text-on-accent); border-color: var(--interactive-accent); }
+.journal-timeline-chip.is-active:hover { background: var(--interactive-accent-hover); }
+.journal-timeline-chip.is-invalid { opacity: 0.55; }
+.journal-timeline-chip.is-invalid .journal-timeline-chip-label { text-decoration: line-through; }
+.journal-timeline-chip-label {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.journal-timeline-content { max-width: 100%; overflow-x: hidden; background: var(--background-secondary);}
+
+/* --- 时间卡片：无左侧竖线，仅靠背景色与外边框区分 --- */
+.journal-time-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px;
+  padding: 10px 12px;
+  background: var(--background-primary);
+  border-radius: 6px;
+  border: 1px solid transparent; /* 预留边框占位，防止切换时抖动 */
+  box-shadow: none;
+  max-width: 100%;
+  min-width: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journal-timeline-content.has-time-card-border .journal-time-card {
+  border: 2px solid var(--background-modifier-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.journal-timeline-content.has-time-card-border .journal-time-card:hover {
+  border-color: var(--background-modifier-border-hover, var(--interactive-accent));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.journal-time-card-time {
+  align-self: flex-start;
+  width: fit-content;
+  font-weight: 600;
+  color: var(--text-accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+  border-radius: 3px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.journal-time-card-text { width: 100%; min-width: 0; max-width: 100%; border-radius: 3px; }
+.journal-time-card-text input[type="checkbox"],
+.journal-time-card-text .task-list-item-checkbox {
+  margin: 0 0.35em 0 0;
+  vertical-align: middle;
+}
+/* List Callouts wraps list-item content; restore the task checkbox's negative left margin to keep it aligned. */
+.journal-time-card-text .lc-li-wrapper .task-list-item-checkbox {
+  margin: var(--checkbox-margin, 0 0.35em 0 -2em);
+}
+
+.journal-timeline-content.click-time-enabled .journal-time-card-time { cursor: pointer; }
+.journal-timeline-content.click-time-enabled .journal-time-card-time:hover { text-decoration: underline; }
+.journal-timeline-content.click-time-enabled .journal-time-card-time:active { background: transparent; }
+
+.journal-timeline-content h1.journal-timeline-collapsible,
+.journal-timeline-content h2.journal-timeline-collapsible,
+.journal-timeline-content h3.journal-timeline-collapsible { cursor: pointer; user-select: none; }
+.journal-timeline-collapse-arrow {
+  display: inline-flex;
+  flex: 0 0 12px;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 20px;
+  margin-right: 2px;
+  vertical-align: middle;
+  color: var(--text-muted);
+  font-size: 0;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+.journal-timeline-collapse-arrow::before {
+  width: 4px;
+  height: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.journal-timeline-content .is-collapsed > .journal-timeline-collapse-arrow::before {
+  transform: rotate(-45deg);
+}
+.journal-timeline-content h1.journal-timeline-collapsible:hover .journal-timeline-collapse-arrow,
+.journal-timeline-content h2.journal-timeline-collapsible:hover .journal-timeline-collapse-arrow,
+.journal-timeline-content h3.journal-timeline-collapsible:hover .journal-timeline-collapse-arrow {
+  color: var(--text-accent);
+}
+
+.journal-timeline-preview { margin: 12px 0; padding: 8px; background: var(--background-secondary); border-radius: 4px; font-family: var(--font-monospace); font-size: 0.9em; word-break: break-all; color: var(--text-muted); }
+.journal-timeline-buttons { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.journal-timeline-buttons button { min-height: 32px; touch-action: manipulation; }
+.journal-timeline-hint { margin-bottom: 12px; color: var(--text-muted); font-size: 0.9em; }
+
+/* --- 代码块内嵌滚动：自然滚动 vs 限高 60vh --- */
+.journal-timeline-embed { padding: 0 0 4px; }
+
+.journal-timeline-embed.is-natural-scroll .journal-timeline-content {
+  max-height: none;
+  overflow-y: visible;
+  padding-right: 0;
+}
+
+.journal-timeline-embed:not(.is-natural-scroll) .journal-timeline-content {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.journal-timeline-embed .journal-filter-drawer.is-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--background-secondary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+/* --- 搜索抽屉（点击工具栏 🔍 展开） --- */
+.journal-filter-search {
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--background-modifier-border);
+}
+.journal-filter-search.is-hidden { display: none; }
+.journal-filter-search input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+.journal-filter-search input[type="text"]:focus {
+  border-color: var(--interactive-accent);
+  outline: none;
+}
+.journal-filter-search-results {
+  margin-top: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.journal-filter-search-results.is-hidden { display: none; }
+.journal-filter-search-item {
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  color: var(--text-normal);
+  transition: background 0.12s ease;
+  word-break: break-all;
+}
+.journal-filter-search-item:hover { background: var(--background-modifier-hover); }
+.journal-filter-search-item.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.journal-filter-search-item.is-archived { opacity: 0.75; }
+.journal-filter-search-empty {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  padding: 4px 8px;
+}
+
+/* --- 日期时间范围筛选弹窗 --- */
+.journal-time-range-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+.journal-time-range-field {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 6px;
+}
+.journal-time-range-inputs {
+  display: flex;
+  gap: 6px;
+}
+.journal-time-range-inputs input[type="date"],
+.journal-time-range-inputs input[type="time"] {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.journal-time-range-inputs input[type="date"] { flex: 1 1 auto; min-width: 0; }
+.journal-time-range-inputs input[type="time"] {
+  flex: 0 1 145px;
+  min-width: 110px;
+}
+.journal-time-range-inputs input[type="date"]:hover,
+.journal-time-range-inputs input[type="time"]:hover {
+  border-color: var(--background-modifier-border-hover, var(--interactive-accent));
+}
+.journal-time-range-inputs input[type="date"]:focus-visible,
+.journal-time-range-inputs input[type="time"]:focus-visible {
+  border-color: var(--interactive-accent);
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* --- 归档管理弹窗 --- */
+.journal-archive-search input {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+}
+.journal-archive-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+.journal-archive-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--background-modifier-border-hover);
+}
+.journal-archive-row:last-child { border-bottom: none; }
+.journal-archive-row label {
+  flex: 1;
+  cursor: pointer;
+  word-break: break-all;
+}
+.journal-archive-empty { color: var(--text-muted); padding: 12px 0; text-align: center; }
+
+/* --- 设置面板的 chip 列表 --- */
+.journal-settings-archive-details,
+.journal-settings-pinned-details {
+  margin-bottom: 16px;
+}
+.journal-settings-archive-details > summary,
+.journal-settings-pinned-details > summary {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.journal-settings-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 16px;
+  padding: 8px 10px;
+  background: var(--background-secondary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  align-items: center;
+}
+.journal-settings-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  font-size: 0.85em;
+  max-width: 100%;
+}
+.journal-settings-chip-label {
+  word-break: break-all;
+  user-select: text;
+}
+.journal-settings-chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-left: 2px;
+  line-height: 1;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.journal-settings-chip-x:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+@media (max-width: 600px) {
+  .journal-link-timeline-container,
+  .journal-timeline-content { touch-action: pan-y; }
+  .journal-time-card-text pre,
+  .journal-time-card-text table { touch-action: auto; }
+
+  /* 移动端底部留白，避免内容被底部栏遮挡 */
+  .journal-link-timeline-container {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .journal-timeline-toolbar {
+    gap: 6px;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* 移动端：下拉框独占首行 */
+  .journal-timeline-toolbar select {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 32px;
+    padding: 0 6px;
+    font-size: 0.9em;
+    border-radius: 6px;
+  }
+
+  /* 移动端：按钮统一为 32x32 圆角正方形 */
+  .journal-timeline-toolbar button {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .journal-time-card { padding: 4px 6px; gap: 3px; }
+  .journal-time-card-time { font-size: 1.05em; }
+
+  .journal-timeline-status { font-size: 0.4em; }
+  .journal-timeline-buttons button { min-height: 36px; }
+
+  .journal-timeline-content h1.journal-timeline-year-heading { font-size: 1.2em; margin: 12px 0 4px; }
+  .journal-timeline-content h2.journal-timeline-month-heading { font-size: 1.05em; margin: 8px 0 3px; }
+  .journal-timeline-content h3.journal-timeline-date-heading { font-size: 0.95em; margin: 6px 0 3px; }
+}
+
+/* Keep the mobile time-block action visible in the Markdown view header. */
+.is-mobile .view-header .view-actions .journal-mobile-time-action {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* --- 覆盖 Obsidian 原生样式 --- */
+pre:has(.journal-timeline-embed),
+code:has(.journal-timeline-embed),
+div:has(> .journal-timeline-embed) {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.journal-timeline-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.journal-timeline-toolbar select,
+.journal-timeline-toolbar button {
+  height: 32px !important;
+  min-height: 32px;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  background: var(--background-primary) !important;
+  color: var(--text-normal);
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.journal-timeline-toolbar select {
+  padding: 0 8px !important;
+  cursor: pointer;
+}
+
+.journal-timeline-toolbar button {
+  width: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.journal-timeline-toolbar button .svg-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.journal-timeline-toolbar select:hover,
+.journal-timeline-toolbar button:hover {
+  background: var(--background-modifier-hover) !important;
+  border-color: var(--background-modifier-border-hover, var(--background-modifier-border)) !important;
+}
+
+.journal-timeline-toolbar button:active {
+  transform: scale(0.96);
+}
+
+/* 时间轴视图整体使用 secondary 背景 */
+.workspace-leaf-content[data-type="journal-flow-view"],
+.workspace-leaf-content[data-type="journal-flow-view"] .view-header,
+.workspace-leaf-content[data-type="journal-flow-view"] .view-content,
+.workspace-leaf-content[data-type="journal-flow-view"] .view-content > div {
+  background-color: var(--background-secondary) !important;
+}
+

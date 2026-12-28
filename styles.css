@@ -1,3 +1,37 @@
+.journal-flow-timestamp {
+  display: inline-block;
+  color: var(--text-accent) !important;
+  background-color: color-mix(in srgb, var(--text-accent) 18%, var(--background-primary)) !important;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.markdown-reading-view .journal-flow-timestamp {
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cm-editor .journal-flow-timestamp {
+  cursor: text;
+}
+
+.notice.journal-flow-timestamp-notice {
+  position: fixed !important;
+  top: calc(env(safe-area-inset-top, 0px) + 1rem) !important;
+  right: 1rem !important;
+  bottom: auto !important;
+  left: 1rem !important;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin: 0 auto !important;
+  z-index: var(--layer-notice);
+}
+
 .journal-link-timeline-container {
   max-width: 100%;
 }
@@ -20,8 +54,8 @@
   background: var(--background-secondary);
   border: 2px solid var(--background-modifier-border);
   border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
 }
 
 /* 吸顶：抽屉作为整体固定在顶部 */
@@ -30,7 +64,7 @@
   top: 0;
   z-index: 20;
   background: var(--background-secondary);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 /* 迷你态：抽屉收缩为小圆角正方形 */
@@ -44,12 +78,11 @@
   padding: 0;
   margin: 0 0 10px auto;
   border-radius: 10px;
-  border: 1px solid var(--background-modifier-border);
+  border: 2px solid var(--background-modifier-border);
   background: var(--background-secondary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
   transition:
     transform 0.15s ease,
-    box-shadow 0.15s ease,
     background 0.15s ease,
     border-color 0.15s ease;
 }
@@ -57,13 +90,14 @@
   transform: translateY(-1px);
   background: var(--background-secondary-alt, var(--background-secondary));
   border-color: var(--background-modifier-border-hover, var(--background-modifier-border));
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 .journal-filter-drawer.is-mini:active {
   transform: scale(0.95);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
 }
 .journal-filter-drawer.is-mini .journal-timeline-toolbar,
+.journal-filter-drawer.is-mini .journal-timeline-quick-filters,
 .journal-filter-drawer.is-mini .journal-timeline-pinned-filters,
 .journal-filter-drawer.is-mini .journal-filter-search {
   display: none !important;
@@ -101,6 +135,8 @@
   -webkit-appearance: none;
   appearance: none;
   border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--text-normal);
 }
 .journal-filter-drawer.is-mini .journal-filter-drawer-mini:hover {
   background: transparent;
@@ -128,20 +164,24 @@
 /* --- 时间轴分组标题 --- */
 .journal-timeline-content h1.journal-timeline-year-heading {
   font-size: 1.4em;
+  font-weight: 700;
+  color: var(--h1-color, var(--text-muted));
   margin: 20px 0 6px;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--background-modifier-border);
 }
 .journal-timeline-content h2.journal-timeline-month-heading {
   font-size: 1.15em;
+  font-weight: 600;
+  color: var(--h2-color, var(--text-muted));
   margin: 14px 0 4px;
 }
 .journal-timeline-content h3.journal-timeline-date-heading {
   font-size: 1em;
+  font-weight: 500;
   margin: 10px 0 4px;
   padding: 2px 4px;
   border-radius: 4px;
-  color: var(--text-accent);
+  color: var(--h3-color, var(--text-muted));
   display: flex;
   align-items: center;
   transition: background 0.15s ease;
@@ -156,7 +196,8 @@
   background: var(--background-modifier-hover);
 }
 
-/* 置顶 chip 区：与工具栏同处抽屉内 */
+/* 快捷和置顶筛选以独立胶囊组呈现 */
+.journal-timeline-quick-filters,
 .journal-timeline-pinned-filters {
   display: flex;
   gap: 6px;
@@ -170,8 +211,12 @@
   max-width: 100%;
   overflow-x: hidden;
 }
+.journal-timeline-pinned-filters {
+  border-top: 1px solid var(--background-modifier-border);
+}
+.journal-timeline-quick-filters.is-empty,
 .journal-timeline-pinned-filters.is-empty { display: none; }
-.journal-timeline-pinned-label { color: var(--text-muted); font-size: 0.8em; margin-right: 4px; align-self: center; }
+.journal-timeline-filter-icon { align-self: center; margin-right: 2px; }
 
 .journal-timeline-chip {
   display: inline-flex;
@@ -246,11 +291,6 @@
   margin: 0 0.35em 0 0;
   vertical-align: middle;
 }
-/* List Callouts wraps list-item content; restore the task checkbox's negative left margin to keep it aligned. */
-.journal-time-card-text .lc-li-wrapper .task-list-item-checkbox {
-  margin: var(--checkbox-margin, 0 0.35em 0 -2em);
-}
-
 .journal-timeline-content.click-time-enabled .journal-time-card-time { cursor: pointer; }
 .journal-timeline-content.click-time-enabled .journal-time-card-time:hover { text-decoration: underline; }
 .journal-timeline-content.click-time-enabled .journal-time-card-time:active { background: transparent; }
@@ -317,7 +357,7 @@
   top: 0;
   z-index: 20;
   background: var(--background-secondary);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 /* --- 搜索抽屉（点击工具栏 🔍 展开） --- */
@@ -371,43 +411,30 @@
   padding: 4px 8px;
 }
 
-/* --- 日期时间范围筛选弹窗 --- */
-.journal-time-range-fields {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 12px 0;
-}
-.journal-time-range-field {
-  display: flex;
-  flex: 1 1 280px;
-  flex-direction: column;
-  gap: 6px;
-}
+/* --- 日期时间范围筛选输入 --- */
 .journal-time-range-inputs {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 .journal-time-range-inputs input[type="date"],
 .journal-time-range-inputs input[type="time"] {
   box-sizing: border-box;
-  height: 36px;
+  min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--background-modifier-border);
   border-radius: 8px;
   background: var(--background-primary);
   color: var(--text-normal);
+  font: inherit;
   font-variant-numeric: tabular-nums;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.journal-time-range-inputs input[type="date"] { flex: 1 1 auto; min-width: 0; }
+.journal-time-range-inputs input[type="date"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .journal-time-range-inputs input[type="time"] {
   flex: 0 1 145px;
   min-width: 110px;
-}
-.journal-time-range-inputs input[type="date"]:hover,
-.journal-time-range-inputs input[type="time"]:hover {
-  border-color: var(--background-modifier-border-hover, var(--interactive-accent));
 }
 .journal-time-range-inputs input[type="date"]:focus-visible,
 .journal-time-range-inputs input[type="time"]:focus-visible {
@@ -445,9 +472,50 @@
 .journal-archive-empty { color: var(--text-muted); padding: 12px 0; text-align: center; }
 
 /* --- 设置面板的 chip 列表 --- */
-.journal-settings-archive-details,
-.journal-settings-pinned-details {
+.journal-settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
   margin-bottom: 16px;
+}
+.journal-settings-tab {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 2px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  box-shadow: none;
+  font-size: 0.9em;
+  white-space: normal;
+}
+.journal-settings-tab:hover {
+  background: var(--background-secondary-alt);
+  color: var(--text-normal);
+}
+.journal-settings-tab.is-active {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.journal-settings-panel[hidden] {
+  display: none;
+}
+.journal-settings-archive-details,
+.journal-settings-pinned-details,
+.journal-settings-quick-details {
+  margin-bottom: 16px;
+}
+.journal-settings-quick-details > summary {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.journal-settings-quick-filter-row .journal-settings-quick-filter-name {
+  width: 120px;
+}
+.journal-settings-quick-filter-row .journal-settings-quick-filter-query {
+  width: 180px;
 }
 .journal-settings-archive-details > summary,
 .journal-settings-pinned-details > summary {
@@ -504,6 +572,23 @@
 }
 
 @media (max-width: 600px) {
+  .journal-settings-quick-filter-row .setting-item-control {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .journal-settings-quick-filter-row .journal-settings-quick-filter-name,
+  .journal-settings-quick-filter-row .journal-settings-quick-filter-query {
+    grid-column: span 3;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .journal-settings-quick-filter-row .setting-item-control > button {
+    grid-column: span 2;
+    width: 100%;
+  }
+
   .journal-link-timeline-container,
   .journal-timeline-content { touch-action: pan-y; }
   .journal-time-card-text pre,
@@ -553,17 +638,10 @@
   .journal-timeline-status { font-size: 0.4em; }
   .journal-timeline-buttons button { min-height: 36px; }
 
+  .journal-timeline-content h3.journal-timeline-date-heading { margin: 6px 0 3px; }
+
   .journal-timeline-content h1.journal-timeline-year-heading { font-size: 1.2em; margin: 12px 0 4px; }
   .journal-timeline-content h2.journal-timeline-month-heading { font-size: 1.05em; margin: 8px 0 3px; }
-  .journal-timeline-content h3.journal-timeline-date-heading { font-size: 0.95em; margin: 6px 0 3px; }
-}
-
-/* Keep the mobile time-block action visible in the Markdown view header. */
-.is-mobile .view-header .view-actions .journal-mobile-time-action {
-  display: inline-flex !important;
-  flex: 0 0 auto;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 
 /* --- 覆盖 Obsidian 原生样式 --- */

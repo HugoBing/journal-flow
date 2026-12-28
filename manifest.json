@@ -1,10 +1,10 @@
 {
-  "id": "journal-flow",
-  "name": "Journal Flow",
-  "version": "4.1.0",
-  "minAppVersion": "1.0.0",
-  "description": "Insert time blocks, copy Obsidian links, and browse a filterable journal timeline.",
-  "author": "提狐灌饼",
-  "authorUrl": "",
-  "isDesktopOnly": false
+    "id":"journal-flow",
+    "name":"Journal Flow",
+    "version":"4.1.1",
+    "minAppVersion":"1.0.0",
+    "description":"Insert time blocks, copy Obsidian links, and browse a filterable journal timeline.",
+    "author":"提狐灌饼",
+    "authorUrl":"",
+    "isDesktopOnly":false
 }
